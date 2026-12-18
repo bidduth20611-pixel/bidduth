@@ -1,0 +1,6 @@
+{
+  "name": "বাকির খাতা",
+  "description": "বাংলাদেশের ছোট দোকানদারদের জন্য সহজ বাকি ও জমার হিসাব রাখার অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

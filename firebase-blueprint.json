@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "ShopProfileDoc": {
+      "title": "Shop Profile and Backup Metadata",
+      "description": "Shop profile details and cloud backup summary for a user",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 250 },
+        "autoBackupEnabled": { "type": "boolean" },
+        "customerCount": { "type": "integer", "minimum": 0 },
+        "transactionCount": { "type": "integer", "minimum": 0 },
+        "productCount": { "type": "integer", "minimum": 0 },
+        "cashSaleCount": { "type": "integer", "minimum": 0 },
+        "lastBackupAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shopName",
+        "ownerName",
+        "phone",
+        "address",
+        "autoBackupEnabled",
+        "customerCount",
+        "transactionCount",
+        "productCount",
+        "cashSaleCount",
+        "lastBackupAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerDoc": {
+      "title": "Customer",
+      "description": "A customer entry synced from local ledger",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "createdAtMillis": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["localId", "name", "phone", "createdAtMillis", "updatedAt"]
+    },
+    "ProductDoc": {
+      "title": "Product",
+      "description": "A stock inventory product synced from local ledger",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "purchasePrice": { "type": "number", "minimum": 0 },
+        "sellingPrice": { "type": "number", "minimum": 0 },
+        "stockQuantity": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "lowStockThreshold": { "type": "number", "minimum": 0 },
+        "createdAtMillis": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "localId",
+        "name",
+        "purchasePrice",
+        "sellingPrice",
+        "stockQuantity",
+        "unit",
+        "lowStockThreshold",
+        "createdAtMillis",
+        "updatedAt"
+      ]
+    },
+    "TransactionDoc": {
+      "title": "Credit or Payment Transaction",
+      "description": "A customer credit or payment transaction synced from local ledger",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "minimum": 1 },
+        "customerLocalId": { "type": "integer", "minimum": 1 },
+        "type": { "type": "string", "enum": ["CREDIT", "PAYMENT"] },
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "dateMillis": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "maxLength": 300 },
+        "productLocalId": { "type": "integer", "minimum": 0 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "number", "minimum": 0 },
+        "unitPrice": { "type": "number", "minimum": 0 },
+        "profit": { "type": "number" },
+        "createdAtMillis": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "localId",
+        "customerLocalId",
+        "type",
+        "amount",
+        "dateMillis",
+        "note",
+        "productLocalId",
+        "productName",
+        "quantity",
+        "unitPrice",
+        "profit",
+        "createdAtMillis",
+        "updatedAt"
+      ]
+    },
+    "CashSaleDoc": {
+      "title": "Cash Sale",
+      "description": "A direct cash sale entry synced from local ledger",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "minimum": 1 },
+        "productLocalId": { "type": "integer", "minimum": 0 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "unitPurchasePrice": { "type": "number", "minimum": 0 },
+        "unitSellingPrice": { "type": "number", "minimum": 0 },
+        "totalAmount": { "type": "number", "exclusiveMinimum": 0 },
+        "profit": { "type": "number" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "dateMillis": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAtMillis": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "localId",
+        "productLocalId",
+        "productName",
+        "quantity",
+        "unit",
+        "unitPurchasePrice",
+        "unitSellingPrice",
+        "totalAmount",
+        "profit",
+        "customerName",
+        "customerPhone",
+        "dateMillis",
+        "note",
+        "createdAtMillis",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/meta/shop_profile": {
+      "schema": { "$ref": "#/entities/ShopProfileDoc" },
+      "description": "User shop profile and cloud backup metadata"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerDoc" },
+      "description": "User-owned customers backup collection"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductDoc" },
+      "description": "User-owned products backup collection"
+    },
+    "/users/{userId}/transactions/{txnId}": {
+      "schema": { "$ref": "#/entities/TransactionDoc" },
+      "description": "User-owned credit/payment transactions backup collection"
+    },
+    "/users/{userId}/cash_sales/{saleId}": {
+      "schema": { "$ref": "#/entities/CashSaleDoc" },
+      "description": "User-owned cash sales backup collection"
+    }
+  }
+}

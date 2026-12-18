@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাকীর খাতা — ডেস্কটপ সফটওয়্যার</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">৳</div>
+        <div>
+          <div class="brand-title">বাকীর খাতা</div>
+          <div class="brand-sub">ডেস্কটপ সফটওয়্যার</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="sidebarNav">
+        <button class="nav-item active" data-tab="dashboard" title="Alt + 1">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">ড্যাশবোর্ড</span>
+          <span class="kbd-hint">Alt+1</span>
+        </button>
+        <button class="nav-item" data-tab="customers" title="Alt + 2">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">কাস্টমার ও বাকি/জমা</span>
+          <span class="kbd-hint">Alt+2</span>
+        </button>
+        <button class="nav-item" data-tab="cashsale" title="Alt + 3">
+          <span class="nav-icon">💵</span>
+          <span class="nav-label">নগদ বিক্রি</span>
+          <span class="kbd-hint">Alt+3</span>
+        </button>
+        <button class="nav-item" data-tab="stock" title="Alt + 4">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">স্টক ও পণ্য</span>
+          <span class="kbd-hint">Alt+4</span>
+        </button>
+        <button class="nav-item" data-tab="reports" title="Alt + 5">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">রিপোর্ট ও প্রিন্ট</span>
+          <span class="kbd-hint">Alt+5</span>
+        </button>
+        <button class="nav-item" data-tab="backup" title="Alt + 6">
+          <span class="nav-icon">☁️</span>
+          <span class="nav-label">ব্যাকআপ ও রিস্টোর</span>
+          <span class="kbd-hint">Alt+6</span>
+        </button>
+        <button class="nav-item" data-tab="settings" title="Alt + 7">
+          <span class="nav-icon">🏪</span>
+          <span class="nav-label">সেটিংস (আমার দোকান)</span>
+          <span class="kbd-hint">Alt+7</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="shortcut-card">
+          <div class="shortcut-title">দ্রুত শর্টকাট</div>
+          <div><kbd>Ctrl+F</kbd> কাস্টমার খুঁজুন</div>
+          <div><kbd>Enter</kbd> ফর্ম সেভ করুন</div>
+          <div><kbd>Ctrl+P</kbd> রিপোর্ট প্রিন্ট</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-container">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="shop-header-info">
+          <h1 id="headerShopName">স্বপ্ন কম্পিউটার এন্ড ফটোকপি</h1>
+          <div id="headerShopMeta" class="shop-header-meta">আজকের তারিখ লোড হচ্ছে...</div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="global-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="কাস্টমার খুঁজুন (Ctrl+F)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <button id="headerAuthBtn" class="auth-pill offline" title="জিমেইল ক্লাউড সিঙ্ক">
+            <span id="headerAuthDot" class="status-dot"></span>
+            <span id="headerAuthLabel">অফলাইন মোড</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Screen Content -->
+      <main class="content-area">
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="section-header-row">
+            <div>
+              <h2>দোকানের সারসংক্ষেপ</h2>
+              <p class="muted">আজকের বাকি, আদায়, নগদ বিক্রি ও স্টকের তাৎক্ষণিক হিসাব</p>
+            </div>
+            <div class="quick-btn-group">
+              <button class="btn btn-primary btn-lg" id="dashAddCustomerBtn">+ নতুন কাস্টমার</button>
+              <button class="btn btn-emerald btn-lg" id="dashGoCashSaleBtn">💵 নগদ বিক্রি</button>
+              <button class="btn btn-outline btn-lg" id="dashAddProductBtn">+ নতুন পণ্য</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="dashboardKpiGrid"></div>
+
+          <div class="dashboard-two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>সর্বোচ্চ বাকি কাস্টমার</h3>
+                <button class="btn btn-sm btn-ghost" data-jump="customers">সব দেখুন →</button>
+              </div>
+              <div id="dashboardTopDueList" class="list-stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>কম স্টক সতর্কতা</h3>
+                <button class="btn btn-sm btn-ghost" data-jump="stock">স্টক দেখুন →</button>
+              </div>
+              <div id="dashboardLowStockList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CUSTOMERS & LEDGER (SPLIT MASTER-DETAIL) -->
+        <section id="tab-customers" class="tab-panel">
+          <div class="split-layout">
+            <!-- Left Customer List -->
+            <div class="card customer-list-pane">
+              <div class="pane-top">
+                <div class="card-header compact">
+                  <h3>কাস্টমার তালিকা</h3>
+                  <button class="btn btn-primary btn-sm" id="addCustomerBtn">+ নতুন কাস্টমার</button>
+                </div>
+                <input
+                  type="text"
+                  id="customerSearchInput"
+                  class="input-control"
+                  placeholder="নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..."
+                />
+              </div>
+              <div id="customerListContainer" class="scroll-list"></div>
+            </div>
+
+            <!-- Right Customer Detail -->
+            <div class="card customer-detail-pane" id="customerDetailPane">
+              <div class="empty-state">
+                <div class="empty-emoji">📒</div>
+                <h3>একজন কাস্টমার নির্বাচন করুন</h3>
+                <p>বাম পাশের তালিকা থেকে কাস্টমারের ওপর ক্লিক করলে তার বাকি/জমার বিস্তারিত ও লেনদেন ইতিহাস দেখা যাবে।</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CASH SALE -->
+        <section id="tab-cashsale" class="tab-panel">
+          <div class="cash-sale-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>নতুন নগদ বিক্রি এন্ট্রি</h3>
+                <span class="badge badge-green">অটো স্টক সমন্বয়</span>
+              </div>
+              <form id="cashSaleForm" class="form-stack">
+                <div class="form-group">
+                  <label for="csProductSelect">স্টক থেকে পণ্য বাছুন (ঐচ্ছিক)</label>
+                  <select id="csProductSelect" class="input-control">
+                    <option value="">-- কাস্টম / স্টক ছাড়া পণ্য --</option>
+                  </select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="csProductName">পণ্যের নাম *</label>
+                    <input type="text" id="csProductName" class="input-control" placeholder="যেমন: A4 ফটোকপি / রিম কাগজ" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="csUnit">একক</label>
+                    <input type="text" id="csUnit" class="input-control" value="পিস" />
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="csQuantity">পরিমাণ *</label>
+                    <input type="number" step="any" min="0.01" id="csQuantity" class="input-control" value="1" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="csSellPrice">বিক্রয় মূল্য (৳) *</label>
+                    <input type="number" step="any" min="0" id="csSellPrice" class="input-control" placeholder="০" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="csBuyPrice">ক্রয় মূল্য (৳)</label>
+                    <input type="number" step="any" min="0" id="csBuyPrice" class="input-control" value="0" />
+                  </div>
+                </div>
+
+                <div class="calc-summary-box">
+                  <div>
+                    <span class="muted">মোট নগদ বিল:</span>
+                    <strong id="csComputedTotal" class="big-money green">৳ ০</strong>
+                  </div>
+                  <div>
+                    <span class="muted">আনুমানিক লাভ:</span>
+                    <strong id="csComputedProfit" class="big-money teal">৳ ০</strong>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="csCustomerName">ক্রেতার নাম (ঐচ্ছিক)</label>
+                    <input type="text" id="csCustomerName" class="input-control" placeholder="নগদ কাস্টমার" />
+                  </div>
+                  <div class="form-group">
+                    <label for="csCustomerPhone">মোবাইল নম্বর (ঐচ্ছিক)</label>
+                    <input type="text" id="csCustomerPhone" class="input-control" placeholder="01XXXXXXXXX" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="csDate">তারিখ</label>
+                    <input type="date" id="csDate" class="input-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="csNote">নোট / বিবরণ</label>
+                    <input type="text" id="csNote" class="input-control" placeholder="যেমন: ক্যাশ মেমো" />
+                  </div>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="submit" class="btn btn-primary btn-lg flex-1">💾 নগদ বিক্রি সেভ করুন (Enter)</button>
+                  <button type="button" id="csSaveAndPrintBtn" class="btn btn-emerald btn-lg">🖨️ সেভ ও মেমো প্রিন্ট</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>নগদ বিক্রির তালিকা</h3>
+                <div id="cashSaleTodaySummary" class="badge badge-green">আজকে: ৳ ০</div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>তারিখ</th>
+                      <th>পণ্য ও ক্রেতা</th>
+                      <th>পরিমাণ</th>
+                      <th class="num">মোট বিল</th>
+                      <th class="num">লাভ</th>
+                      <th>মেমো</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cashSaleTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. STOCK & PRODUCTS -->
+        <section id="tab-stock" class="tab-panel">
+          <div class="section-header-row">
+            <div>
+              <h2>স্টক ও পণ্য ব্যবস্থাপনা</h2>
+              <p id="stockSummaryText" class="muted">মোট পণ্য ও স্টক মূল্যের হিসাব</p>
+            </div>
+            <div class="quick-btn-group">
+              <input type="text" id="stockSearchInput" class="input-control search-inline" placeholder="পণ্য খুঁজুন..." />
+              <button class="btn btn-primary btn-lg" id="addProductBtn">+ নতুন পণ্য যোগ করুন</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>পণ্যের নাম</th>
+                    <th class="num">ক্রয় মূল্য</th>
+                    <th class="num">বিক্রয় মূল্য</th>
+                    <th class="num">বর্তমান স্টক</th>
+                    <th class="num">স্টক মূল্য</th>
+                    <th>অবস্থা</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. REPORTS & PRINT -->
+        <section id="tab-reports" class="tab-panel">
+          <div class="section-header-row">
+            <div>
+              <h2>দৈনিক ও মাসিক রিপোর্ট ও প্রিন্ট</h2>
+              <p class="muted">A4 প্রিন্ট, থার্মাল POS প্রিন্ট, PDF সেভ ও Excel (CSV) এক্সপোর্ট</p>
+            </div>
+            <div class="quick-btn-group">
+              <select id="reportRangeSelect" class="input-control select-inline">
+                <option value="today">আজকের রিপোর্ট</option>
+                <option value="month">চলতি মাসের রিপোর্ট</option>
+                <option value="all">সর্বমোট রিপোর্ট</option>
+              </select>
+              <button class="btn btn-primary" id="printReportA4Btn">🖨️ A4 প্রিন্ট (Ctrl+P)</button>
+              <button class="btn btn-emerald" id="saveReportPdfBtn">📄 PDF সেভ করুন</button>
+              <button class="btn btn-outline" id="exportReportCsvBtn">📊 Excel (CSV)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="reportKpiGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>বাকি কাস্টমার তালিকা (রিপোর্ট প্রিভিউ)</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>কাস্টমারের নাম</th>
+                    <th>মোবাইল</th>
+                    <th>ঠিকানা</th>
+                    <th class="num">মোট বাকি</th>
+                    <th class="num">মোট জমা</th>
+                    <th class="num">বর্তমান পাওনা</th>
+                  </tr>
+                </thead>
+                <tbody id="reportDueTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. BACKUP & CLOUD SYNC -->
+        <section id="tab-backup" class="tab-panel">
+          <div class="section-header-row">
+            <div>
+              <h2>জিমেইল ক্লাউড সিঙ্ক ও অফলাইন ব্যাকআপ</h2>
+              <p class="muted">মোবাইল অ্যাপ এবং কম্পিউটারের সব ডাটা একই Gmail আইডিতে সিঙ্ক রাখুন</p>
+            </div>
+          </div>
+
+          <div class="dashboard-two-col">
+            <!-- Cloud Sync Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>☁️ Google / Gmail ক্লাউড সিঙ্ক</h3>
+                <span id="cloudStatusBadge" class="badge badge-gray">লগইন করা নেই</span>
+              </div>
+              <div id="cloudProfileBox" class="cloud-profile-box">
+                <p class="muted">আপনার Google / Gmail অ্যাকাউন্ট দিয়ে লগইন করলে অ্যান্ড্রয়েড অ্যাপ ও এই Windows সফটওয়্যারের সব হিসাব একই ক্লাউডে নিরাপদ থাকবে।</p>
+              </div>
+              <div class="btn-stack">
+                <button class="btn btn-primary btn-lg" id="googleSignInBtn">🔐 Google / Gmail দিয়ে লগইন করুন</button>
+                <div class="form-row-2" id="cloudSyncActions" style="display: none;">
+                  <button class="btn btn-emerald btn-lg" id="cloudUploadBtn">⬆️ ক্লাউডে ব্যাকআপ পাঠান</button>
+                  <button class="btn btn-outline btn-lg" id="cloudDownloadBtn">⬇️ ক্লাউড থেকে রিস্টোর করুন</button>
+                </div>
+                <button class="btn btn-danger-outline" id="googleSignOutBtn" style="display: none;">লগ-আউট (Sign Out)</button>
+              </div>
+              <div id="cloudSyncLog" class="info-note"></div>
+            </div>
+
+            <!-- Offline File Backup Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>💾 অফলাইন ফাইল ব্যাকআপ ও রিস্টোর</h3>
+                <span class="badge badge-green">Android-Compatible JSON</span>
+              </div>
+              <p class="muted" style="margin-bottom: 16px;">
+                এই সফটওয়্যারের JSON ব্যাকআপ ফাইল সরাসরি আপনার অ্যান্ড্রয়েড "বাকীর খাতা" অ্যাপে রিস্টোর করা যাবে, আবার মোবাইলের ব্যাকআপ ফাইল এখানেও ইম্পোর্ট করা যাবে।
+              </p>
+              <div class="btn-stack">
+                <button class="btn btn-primary btn-lg" id="exportJsonBtn">📥 সম্পূর্ণ ব্যাকআপ সেভ করুন (JSON)</button>
+                <button class="btn btn-outline btn-lg" id="importJsonBtn">📤 ব্যাকআপ ফাইল থেকে রিস্টোর করুন (JSON)</button>
+                <button class="btn btn-outline" id="exportAllCsvBtn">📊 কাস্টমার তালিকা এক্সপোর্ট (Excel CSV)</button>
+              </div>
+              <div id="localDbPathBox" class="info-note">লোকাল ডাটাবেস লোড হচ্ছে...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS (MY SHOP) -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="dashboard-two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>🏪 আমার দোকানের তথ্য (Shop Profile)</h3>
+              </div>
+              <form id="shopSettingsForm" class="form-stack">
+                <div class="form-group">
+                  <label for="setShopName">দোকানের নাম *</label>
+                  <input type="text" id="setShopName" class="input-control" placeholder="যেমন: স্বপ্ন কম্পিউটার এন্ড ফটোকপি" required />
+                </div>
+                <div class="form-group">
+                  <label for="setOwnerName">মালিকের নাম</label>
+                  <input type="text" id="setOwnerName" class="input-control" placeholder="যেমন: মোঃ আব্দুর রহিম" />
+                </div>
+                <div class="form-group">
+                  <label for="setShopPhone">মোবাইল নম্বর</label>
+                  <input type="text" id="setShopPhone" class="input-control" placeholder="017XXXXXXXX" />
+                </div>
+                <div class="form-group">
+                  <label for="setShopAddress">দোকানের ঠিকানা</label>
+                  <textarea id="setShopAddress" class="input-control" rows="2" placeholder="বাজার, উপজেলা, জেলা"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="setPrintMode">ডিফল্ট প্রিন্ট সাইজ</label>
+                  <select id="setPrintMode" class="input-control">
+                    <option value="a4">A4 পেপার (সাধারণ প্রিন্টার)</option>
+                    <option value="pos">80mm থার্মাল / POS রিসিট প্রিন্টার</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">💾 দোকানের তথ্য সেভ করুন</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>🔧 Firebase ক্লাউড সিঙ্ক কনফিগারেশন</h3>
+              </div>
+              <p class="muted" style="margin-bottom: 12px;">
+                অ্যান্ড্রয়েড অ্যাপের সাথে লাইভ জিমেইল সিঙ্ক চালু করতে Firebase Console থেকে Web App কনফিগ এখানে দিন:
+              </p>
+              <form id="firebaseSettingsForm" class="form-stack">
+                <div class="form-group">
+                  <label for="fbApiKey">Firebase Web API Key</label>
+                  <input type="text" id="fbApiKey" class="input-control" placeholder="AIzaSy..." />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="fbAuthDomain">Auth Domain</label>
+                    <input type="text" id="fbAuthDomain" class="input-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fbProjectId">Project ID</label>
+                    <input type="text" id="fbProjectId" class="input-control" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="fbAppId">Web App ID</label>
+                    <input type="text" id="fbAppId" class="input-control" placeholder="1:...:web:..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="fbDbId">Firestore Database ID</label>
+                    <input type="text" id="fbDbId" class="input-control" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-emerald">ক্লাউড কনফিগ সেভ করুন</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modalBackdrop" class="modal-backdrop" style="display: none;">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">ফর্ম</h3>
+        <button id="modalCloseBtn" class="icon-close" title="বন্ধ করুন (Esc)">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

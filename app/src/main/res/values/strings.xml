@@ -1,0 +1,269 @@
+<resources>
+    <string name="app_name">বাকির খাতা</string>
+    <string name="app_subtitle">দোকানের সহজ বাকি ও স্টকের হিসাব</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_khata">খাতা</string>
+    <string name="nav_stock">স্টক</string>
+    <string name="nav_backup">ব্যাকআপ</string>
+    <string name="nav_shop">আমার দোকান</string>
+
+    <!-- Home Summary -->
+    <string name="total_due_label">মোট বাকি</string>
+    <string name="today_credit_label">আজকের বাকি দিলাম</string>
+    <string name="today_collection_label">আজকের টাকা পেলাম</string>
+    <string name="total_stock_value_label">মোট স্টকের মূল্য</string>
+    <string name="today_profit_label">আজকের লাভ</string>
+    <string name="open_shop_settings_cd">আমার দোকান ও সেটিংস</string>
+
+    <!-- Quick Action Buttons -->
+    <string name="quick_new_customer">নতুন কাস্টমার</string>
+    <string name="quick_stock">পণ্য / স্টক</string>
+    <string name="quick_sale_credit">বিক্রি / বাকি এন্ট্রি</string>
+
+    <!-- Customer List -->
+    <string name="customers_heading">কাস্টমারের তালিকা</string>
+    <string name="sorted_by_highest_due">বেশি বাকি আগে</string>
+    <string name="search_customers_hint">নাম বা ফোন নম্বর খুঁজুন...</string>
+    <string name="clear_search_cd">অনুসন্ধান মুছুন</string>
+    <string name="add_customer_button">নতুন কাস্টমার</string>
+    <string name="backup_button">ব্যাকআপ</string>
+    <string name="no_customers_title">কোনো কাস্টমার পাওয়া যায়নি</string>
+    <string name="no_customers_empty_desc">উপরের "নতুন কাস্টমার" বোতামে চাপ দিয়ে প্রথম কাস্টমার যোগ করুন।</string>
+    <string name="no_customers_search_desc">অন্য নাম বা ফোন নম্বর দিয়ে খুঁজে দেখুন।</string>
+
+    <!-- Status labels -->
+    <string name="status_due">বাকি আছে</string>
+    <string name="status_paid">পরিশোধিত</string>
+    <string name="status_advance">অগ্রিম জমা</string>
+
+    <!-- Customer Detail -->
+    <string name="back_cd">পিছনে যান</string>
+    <string name="call_customer_cd">কাস্টমারকে কল করুন</string>
+    <string name="edit_customer_cd">কাস্টমারের তথ্য পরিবর্তন</string>
+    <string name="delete_customer_cd">কাস্টমার মুছুন</string>
+    <string name="current_due_label">বর্তমান বাকি</string>
+    <string name="current_advance_label">অগ্রিম জমা আছে</string>
+    <string name="no_due_label">কোনো বাকি নেই</string>
+    <string name="total_credit_given">মোট বাকি দিলাম</string>
+    <string name="total_payment_received">মোট টাকা পেলাম</string>
+    <string name="action_give_credit">বাকি দিলাম</string>
+    <string name="action_receive_payment">টাকা পেলাম</string>
+    <string name="action_whatsapp_reminder">হোয়াটসঅ্যাপে মনে করিয়ে দিন</string>
+    <string name="action_share_pdf_receipt">রিসিট / PDF শেয়ার করুন</string>
+    <string name="transaction_history_title">লেনদেনের ইতিহাস</string>
+    <string name="no_transactions_title">এখনও কোনো লেনদেন নেই</string>
+    <string name="no_transactions_desc">উপরের "বাকি দিলাম" বা "টাকা পেলাম" বোতামে চাপ দিয়ে হিসাব লিখুন।</string>
+    <string name="delete_transaction_cd">লেনদেন মুছুন</string>
+
+    <!-- Stock & Inventory -->
+    <string name="stock_screen_title">পণ্য ও স্টক</string>
+    <string name="stock_screen_subtitle">মালামালের স্টক ও ক্রয়-বিক্রয় মূল্য</string>
+    <string name="add_product_button">নতুন পণ্য</string>
+    <string name="add_product_title">নতুন পণ্য যোগ করুন</string>
+    <string name="edit_product_title">পণ্যের তথ্য পরিবর্তন</string>
+    <string name="search_products_hint">পণ্যের নাম খুঁজুন...</string>
+    <string name="total_products_label">মোট পণ্য</string>
+    <string name="low_stock_count_label">কম স্টক</string>
+    <string name="low_stock_badge">কম স্টক!</string>
+    <string name="out_of_stock_badge">স্টক শেষ!</string>
+    <string name="purchase_price_label">ক্রয় মূল্য</string>
+    <string name="selling_price_label">বিক্রয় মূল্য</string>
+    <string name="profit_per_unit_label">প্রতি এককে লাভ</string>
+    <string name="current_stock_label">মোট স্টক</string>
+    <string name="stock_value_label">স্টক মূল্য</string>
+    <string name="product_name_label">পণ্যের নাম *</string>
+    <string name="product_name_hint">যেমন: মিনিকেট চাল / ফটোকপি কাগজ</string>
+    <string name="product_unit_label">একক বেছে নিন</string>
+    <string name="low_stock_limit_label">কম স্টক সতর্কতা সীমা</string>
+    <string name="error_product_name_required">অনুগ্রহ করে পণ্যের নাম লিখুন</string>
+    <string name="error_price_invalid">সঠিক মূল্য লিখুন</string>
+    <string name="error_stock_invalid">সঠিক স্টকের পরিমাণ লিখুন</string>
+    <string name="no_products_title">কোনো পণ্য পাওয়া যায়নি</string>
+    <string name="no_products_empty_desc">নিচের "নতুন পণ্য" বোতামে চাপ দিয়ে আপনার দোকানের মালামাল যোগ করুন।</string>
+    <string name="no_products_search_desc">অন্য নাম দিয়ে পণ্য খুঁজে দেখুন।</string>
+    <string name="edit_product_cd">পণ্য পরিবর্তন</string>
+    <string name="delete_product_cd">পণ্য মুছুন</string>
+    <string name="restock_plus_one_cd">স্টক ১ বাড়ান</string>
+    <string name="confirm_delete_product_title">পণ্যটি মুছে ফেলবেন?</string>
+    <string name="confirm_delete_product_msg">এই পণ্যটি স্টকের তালিকা থেকে স্থায়ীভাবে মুছে যাবে। আগের লেনদেনের ইতিহাস ঠিক থাকবে।</string>
+
+    <!-- Auto Stock Selection in Credit / Sale -->
+    <string name="select_product_optional">স্টক থেকে পণ্য বেছে নিন (ঐচ্ছিক)</string>
+    <string name="no_product_selected">কোনো পণ্য নির্বাচিত নেই (সরাসরি টাকা লিখুন)</string>
+    <string name="clear_product_selection">পণ্য বাদ দিন</string>
+    <string name="quantity_sold_label">বিক্রির পরিমাণ</string>
+    <string name="estimated_profit_label">এই বিক্রিতে লাভ</string>
+    <string name="stock_available_label">মজুদ আছে</string>
+    <string name="stock_exceeded_warning">সতর্কতা: মজুদের চেয়ে বেশি পরিমাণ লেখা হয়েছে</string>
+    <string name="quick_sale_title">বিক্রি / বাকি এন্ট্রি</string>
+    <string name="select_customer_label">কাস্টমার বেছে নিন *</string>
+    <string name="error_customer_required">অনুগ্রহ করে একজন কাস্টমার নির্বাচন করুন</string>
+    <string name="profit_badge_prefix">লাভ</string>
+
+    <!-- Shop Profile Settings -->
+    <string name="shop_settings_title">সেটিংস / আমার দোকান</string>
+    <string name="shop_settings_subtitle">দোকানের তথ্য ফোনেই সুরক্ষিত থাকে</string>
+    <string name="shop_preview_title">রিসিট ও হোয়াটসঅ্যাপ মেসেজে যেমন দেখাবে</string>
+    <string name="shop_name_label">দোকানের নাম *</string>
+    <string name="shop_name_hint">যেমন: স্বপ্ন কম্পিউটার এন্ড ফটোকপি</string>
+    <string name="shop_owner_label">মালিকের নাম</string>
+    <string name="shop_owner_hint">যেমন: মোঃ আব্দুল মালেক</string>
+    <string name="shop_phone_label">দোকানের মোবাইল নম্বর</string>
+    <string name="shop_phone_hint">যেমন: ০১৭১২-৩৪৫৬৭৮</string>
+    <string name="shop_address_label">দোকানের ঠিকানা</string>
+    <string name="shop_address_hint">যেমন: স্টেশন রোড, মিরপুর-১০, ঢাকা</string>
+    <string name="save_shop_profile_button">দোকানের তথ্য সংরক্ষণ করুন</string>
+    <string name="error_shop_name_required">অনুগ্রহ করে দোকানের নাম লিখুন</string>
+    <string name="shop_info_auto_tip">হোম স্ক্রিন হেডার, হোয়াটসঅ্যাপ তাগাদা মেসেজ ও PDF রিসিটে এই তথ্যগুলো স্বয়ংক্রিয়ভাবে যুক্ত হয়ে যাবে।</string>
+
+    <!-- Backup & Restore (Gmail + Google Drive + Local) -->
+    <string name="backup_screen_title">ব্যাকআপ ও রিস্টোর</string>
+    <string name="backup_screen_subtitle">জিমেইল, গুগল ড্রাইভ ও ফাইল ব্যাকআপ</string>
+    <string name="backup_intro_title">আপনার হিসাব সুরক্ষিত রাখুন</string>
+    <string name="backup_intro_desc">কাস্টমার, বাকি-জমার হিসাব, স্টক ও দোকানের সব তথ্য জিমেইল, গুগল ড্রাইভ অথবা ফোনের ফাইলে ব্যাকআপ নিয়ে রাখুন।</string>
+    <string name="backup_gmail_button">ইমেইল / জিমেইলে ব্যাকআপ পাঠান</string>
+    <string name="backup_gmail_desc">সব হিসাব JSON ফাইল আকারে তৈরি হয়ে সরাসরি Gmail-এ অ্যাটাচমেন্ট হিসেবে ওপেন হবে।</string>
+    <string name="backup_drive_button">গুগল ড্রাইভে ব্যাকআপ সেভ করুন</string>
+    <string name="backup_drive_desc">আপনার ফোনে লগইন করা জিমেইল অ্যাকাউন্টের Google Drive-এ সরাসরি ব্যাকআপ সেভ করুন।</string>
+    <string name="backup_local_button">ফোনে ব্যাকআপ ফাইল সেভ করুন</string>
+    <string name="restore_file_button">লোকাল ফাইল / ড্রাইভ থেকে রিস্টোর করুন</string>
+    <string name="restore_file_desc">জিমেইল থেকে ডাউনলোড করা বা গুগল ড্রাইভে রাখা ব্যাকআপ (.json) ফাইল সিলেক্ট করলেই সব হিসাব ফিরে আসবে।</string>
+    <string name="drive_restore_guide_title">নতুন ফোনে ডাটা ফেরত আনার সহজ নিয়ম</string>
+    <string name="drive_restore_guide_body">১. এই ফোন থেকে "ইমেইল / জিমেইলে ব্যাকআপ পাঠান" অথবা "গুগল ড্রাইভে ব্যাকআপ সেভ করুন" বাটনে চাপ দিয়ে আপনার নিজের জিমেইলে ফাইলটি সেভ রাখুন।\n২. নতুন ফোনে একই জিমেইলে লগইন করে "বাকির খাতা" ইনস্টল করুন।\n৩. নিচের "লোকাল ফাইল / ড্রাইভ থেকে রিস্টোর করুন" বাটনে চাপ দিয়ে গুগল ড্রাইভ বা ডাউনলোড ফোল্ডার থেকে ফাইলটি বেছে নিন — সব কাস্টমার, বাকি, স্টক ও দোকানের তথ্য আগের মতো ফিরে আসবে!</string>
+    <string name="last_backup_label">শেষ ব্যাকআপ</string>
+    <string name="last_backup_never">এখনও ব্যাকআপ নেওয়া হয়নি</string>
+    <string name="stats_customers_label">কাস্টমার</string>
+    <string name="stats_transactions_label">লেনদেন</string>
+    <string name="stats_products_label">পণ্য</string>
+    <string name="confirm_restore_title">ব্যাকআপ থেকে রিস্টোর করবেন?</string>
+    <string name="confirm_restore_msg">রিস্টোর করলে বর্তমান ফোনের সব হিসাব মুছে নির্বাচিত ফাইলের সব কাস্টমার, লেনদেন, স্টক ও দোকানের তথ্য ফিরে আসবে। আপনি কি নিশ্চিত?</string>
+
+    <!-- Dialogs & Forms -->
+    <string name="add_customer_title">নতুন কাস্টমার যোগ করুন</string>
+    <string name="edit_customer_title">কাস্টমারের তথ্য পরিবর্তন</string>
+    <string name="customer_name_label">কাস্টমারের নাম *</string>
+    <string name="customer_name_hint">যেমন: মোঃ রফিকুল ইসলাম</string>
+    <string name="customer_phone_label">মোবাইল নম্বর *</string>
+    <string name="customer_phone_hint">যেমন: ০১৭১১-২৩৪৫৬৭</string>
+    <string name="opening_due_label">আগের বাকি (ঐচ্ছিক)</string>
+    <string name="opening_due_hint">যেমন: ৫০০</string>
+    <string name="amount_label">টাকার পরিমাণ (৳) *</string>
+    <string name="amount_hint">যেমন: ৫০০</string>
+    <string name="date_label">তারিখ</string>
+    <string name="pick_date_action">তারিখ বদলান</string>
+    <string name="note_label">বিবরণ / নোট (ঐচ্ছিক)</string>
+    <string name="note_credit_hint">যেমন: চাল ৫ কেজি, সয়াবিন তেল ১ লিটার</string>
+    <string name="note_payment_hint">যেমন: নগদ পরিশোধ / বিকাশ</string>
+    <string name="pay_full_due">সম্পূর্ণ বাকি পরিশোধ</string>
+    <string name="save_button">সংরক্ষণ করুন</string>
+    <string name="cancel_button">বাতিল</string>
+    <string name="delete_button">মুছে ফেলুন</string>
+    <string name="confirm_button">নিশ্চিত করুন</string>
+
+    <!-- Confirmations -->
+    <string name="confirm_delete_customer_title">কাস্টমার মুছে ফেলবেন?</string>
+    <string name="confirm_delete_customer_msg">এই কাস্টমারের নাম ও সব লেনদেনের হিসাব স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="confirm_delete_txn_title">লেনদেনটি মুছে ফেলবেন?</string>
+    <string name="confirm_delete_txn_msg">এই লেনদেন মুছে দিলে কাস্টমারের মোট বাকির হিসাব ও স্টক স্বয়ংক্রিয়ভাবে সমন্বয় হবে।</string>
+
+    <!-- Validation errors -->
+    <string name="error_name_required">অনুগ্রহ করে কাস্টমারের নাম লিখুন</string>
+    <string name="error_phone_required">অনুগ্রহ করে মোবাইল নম্বর লিখুন</string>
+    <string name="error_amount_invalid">অনুগ্রহ করে সঠিক টাকার পরিমাণ লিখুন</string>
+
+    <!-- Messages / Snackbars -->
+    <string name="msg_customer_added">নতুন কাস্টমার যোগ করা হয়েছে</string>
+    <string name="msg_customer_updated">কাস্টমারের তথ্য হালনাগাদ করা হয়েছে</string>
+    <string name="msg_customer_deleted">কাস্টমার মুছে ফেলা হয়েছে</string>
+    <string name="msg_credit_added">বাকি হিসাব যোগ করা হয়েছে</string>
+    <string name="msg_payment_added">টাকা জমা হিসাব যোগ করা হয়েছে</string>
+    <string name="msg_txn_deleted">লেনদেন মুছে ফেলা হয়েছে</string>
+    <string name="msg_product_added">নতুন পণ্য স্টকে যোগ করা হয়েছে</string>
+    <string name="msg_product_updated">পণ্যের তথ্য হালনাগাদ করা হয়েছে</string>
+    <string name="msg_product_deleted">পণ্যটি স্টক থেকে মুছে ফেলা হয়েছে</string>
+    <string name="msg_shop_profile_saved">দোকানের তথ্য সফলভাবে সংরক্ষণ করা হয়েছে</string>
+    <string name="msg_no_due_for_reminder">এই কাস্টমারের কাছে বর্তমানে কোনো বাকি নেই</string>
+    <string name="msg_whatsapp_error">হোয়াটসঅ্যাপ খোলা যায়নি। ফোনে হোয়াটসঅ্যাপ ইনস্টল আছে কিনা দেখুন।</string>
+    <string name="msg_dialer_error">ফোন ডায়ালার খোলা যায়নি।</string>
+    <string name="msg_backup_failed">ব্যাকআপ ফাইল তৈরি বা সংরক্ষণ করা যায়নি</string>
+    <string name="msg_restore_failed">ব্যাকআপ ফাইলটি সঠিক নয় বা পড়া যায়নি</string>
+    <string name="msg_gmail_ready">ব্যাকআপ ফাইল তৈরি হয়েছে — জিমেইলে পাঠিয়ে সেভ করে রাখুন</string>
+    <string name="msg_drive_ready">ব্যাকআপ ফাইল তৈরি হয়েছে — গুগল ড্রাইভে সেভ করুন</string>
+    <string name="msg_share_error">শেয়ার করার কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="msg_pdf_failed">PDF রিসিট তৈরি করা যায়নি</string>
+
+    <!-- Tablet detail placeholder -->
+    <string name="select_customer_prompt">বিস্তারিত হিসাব দেখতে বাম পাশ থেকে একজন কাস্টমার নির্বাচন করুন</string>
+
+    <!-- Cash Sale (নগদ বিক্রি) -->
+    <string name="nav_cash_sale">নগদ</string>
+    <string name="quick_cash_sale_cta">নগদ বিক্রি করুন</string>
+    <string name="today_cash_sale_label">আজকের নগদ বিক্রি</string>
+    <string name="today_total_profit_label">আজকের মোট লাভ</string>
+    <string name="today_cash_profit_label">আজকের নগদ লাভ</string>
+    <string name="cash_sale_screen_title">নগদ বিক্রি</string>
+    <string name="cash_sale_screen_subtitle">নগদ বিক্রির হিসাব, স্টক সমন্বয় ও ক্যাশ মেমো</string>
+    <string name="new_cash_sale_button">নগদ বিক্রি</string>
+    <string name="record_cash_sale_cta">নতুন নগদ বিক্রি এন্ট্রি করুন</string>
+    <string name="new_cash_sale_dialog_title">নতুন নগদ বিক্রি</string>
+    <string name="cash_mode_from_stock">স্টক থেকে পণ্য</string>
+    <string name="cash_mode_manual">নিজে লিখুন</string>
+    <string name="save_cash_sale_button">নগদ বিক্রি সংরক্ষণ করুন</string>
+    <string name="search_cash_sales_hint">পণ্য বা ক্রেতার নাম খুঁজুন...</string>
+    <string name="cash_sale_history_title">নগদ বিক্রির তালিকা</string>
+    <string name="no_cash_sales_title">এখনও কোনো নগদ বিক্রি নেই</string>
+    <string name="no_cash_sales_desc">উপরের "নতুন নগদ বিক্রি এন্ট্রি করুন" বাটনে চাপ দিয়ে নগদ বিক্রি যোগ করুন।</string>
+    <string name="cash_memo_whatsapp_short">হোয়াটসঅ্যাপ মেমো</string>
+    <string name="cash_memo_pdf_short">PDF মেমো</string>
+    <string name="send_cash_memo_whatsapp">হোয়াটসঅ্যাপে ক্যাশ মেমো পাঠান</string>
+    <string name="share_cash_memo_pdf">PDF ক্যাশ মেমো শেয়ার করুন</string>
+    <string name="delete_cash_sale_cd">নগদ বিক্রি মুছুন</string>
+    <string name="confirm_delete_cash_sale_title">নগদ বিক্রি মুছে ফেলবেন?</string>
+    <string name="confirm_delete_cash_sale_msg">এই নগদ বিক্রি মুছে দিলে স্টক থেকে বাদ যাওয়া পণ্য স্বয়ংক্রিয়ভাবে ফেরত আসবে।</string>
+    <string name="msg_cash_sale_added">নগদ বিক্রি সংরক্ষিত ও স্টক আপডেট হয়েছে</string>
+    <string name="msg_cash_sale_deleted">নগদ বিক্রি মুছে ফেলা হয়েছে</string>
+    <string name="stats_cash_sales_label">নগদ বিক্রি</string>
+
+    <!-- Cloud Auto-Backup & Google Sign-In -->
+    <string name="cloud_backup_section_title">অটোমেটিক ব্যাকআপ (জিমেইল ক্লাউড)</string>
+    <string name="cloud_backup_section_desc">একবার জিমেইল দিয়ে লগইন করে Auto Backup চালু রাখলে প্রতিটি নতুন হিসাবের সাথে সাথে আপনার সব ডাটা ক্লাউডে স্বয়ংক্রিয়ভাবে ব্যাকআপ হবে।</string>
+    <string name="google_sign_in_button">জিমেইল দিয়ে লগইন করুন</string>
+    <string name="google_sign_out_button">লগআউট</string>
+    <string name="auto_backup_switch_title">অটোমেটিক ব্যাকআপ (Auto Backup)</string>
+    <string name="auto_backup_switch_on_desc">চালু আছে — প্রতিটি এন্ট্রির পর স্বয়ংক্রিয়ভাবে ব্যাকআপ হবে</string>
+    <string name="auto_backup_switch_off_desc">বন্ধ আছে — চালু করলে স্বয়ংক্রিয় ব্যাকআপ শুরু হবে</string>
+    <string name="cloud_backup_now_button">এখনই ক্লাউড ব্যাকআপ নিন</string>
+    <string name="cloud_restore_button">জিমেইল থেকে রিস্টোর করুন</string>
+    <string name="manual_gmail_backup_button">এখনই জিমেইলে পাঠান</string>
+    <string name="cloud_syncing_label">ক্লাউড ব্যাকআপ চলছে...</string>
+    <string name="msg_google_signin_success">জিমেইল লগইন সফল হয়েছে</string>
+    <string name="msg_google_signout_success">জিমেইল অ্যাকাউন্ট লগআউট করা হয়েছে</string>
+    <string name="msg_cloud_backup_success">ক্লাউড ব্যাকআপ সফলভাবে সম্পন্ন হয়েছে</string>
+    <string name="msg_cloud_backup_failed">ক্লাউড ব্যাকআপ সম্পন্ন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
+    <string name="msg_cloud_no_backup_found">এই জিমেইল অ্যাকাউন্টে এখনও কোনো ক্লাউড ব্যাকআপ পাওয়া যায়নি</string>
+    <string name="msg_cloud_restore_failed">ক্লাউড ব্যাকআপ পড়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
+    <string name="last_backup_prefix">সর্বশেষ ব্যাকআপ:</string>
+
+    <!-- Welcome & Sign-Up Screen + Profile Auth -->
+    <string name="welcome_title">বাকির খাতায় স্বাগতম</string>
+    <string name="welcome_subtitle">বাংলাদেশের ছোট দোকানদারদের জন্য সবচেয়ে সহজ বাকি, নগদ বিক্রি ও স্টকের ডিজিটাল খাতা</string>
+    <string name="welcome_feature_1_title">সহজ বাকি ও নগদ বিক্রির হিসাব</string>
+    <string name="welcome_feature_1_desc">কাস্টমারের বাকি-জমা, নগদ বিক্রি ও প্রতিদিনের লাভ মুহূর্তেই দেখুন</string>
+    <string name="welcome_feature_2_title">স্বয়ংক্রিয় স্টক ও ক্যাশ মেমো</string>
+    <string name="welcome_feature_2_desc">বিক্রির সাথে সাথে স্টক কমে যাবে; হোয়াটসঅ্যাপ ও PDF রিসিট পাঠান</string>
+    <string name="welcome_feature_3_title">জিমেইল ক্লাউড ব্যাকআপ সুরক্ষা</string>
+    <string name="welcome_feature_3_desc">ফোন হারালেও একই জিমেইলে লগইন করলেই সব হিসাব ফিরে পাবেন</string>
+    <string name="welcome_google_signin_cta">Google / Gmail দিয়ে সাইন-আপ বা লগইন করুন</string>
+    <string name="welcome_offline_mode_cta">সাইন-আপ ছাড়াই শুরু করুন (Offline Mode)</string>
+    <string name="welcome_privacy_note">আপনার দোকানের সব হিসাব সম্পূর্ণ গোপন ও নিরাপদ থাকবে।</string>
+    <string name="profile_google_account_title">আমার জিমেইল অ্যাকাউন্ট</string>
+    <string name="profile_cloud_sync_active">ক্লাউড সিঙ্ক চালু আছে</string>
+    <string name="profile_offline_mode_title">অফলাইন মোডে চলছে</string>
+    <string name="profile_offline_mode_desc">জিমেইল দিয়ে লগইন করলে আপনার নাম, ছবি যুক্ত হবে এবং সব হিসাব ক্লাউডে স্বয়ংক্রিয়ভাবে নিরাপদ থাকবে।</string>
+    <string name="profile_switch_account_button">অ্যাকাউন্ট পরিবর্তন</string>
+    <string name="profile_sign_out_button">লগ-আউট (Sign Out)</string>
+    <string name="cloud_backup_found_title">আপনার জিমেইলে আগের ব্যাকআপ পাওয়া গেছে!</string>
+    <string name="cloud_backup_found_restore_btn">এখনই সব হিসাব ফিরিয়ে আনুন</string>
+    <string name="cloud_backup_found_keep_local_btn">পরে করব (এই ফোনের হিসাব রাখুন)</string>
+</resources>

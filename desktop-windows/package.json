@@ -1,0 +1,54 @@
+{
+  "name": "bakir-khata-desktop",
+  "version": "1.0.0",
+  "description": "বাকীর খাতা — বাংলাদেশের ক্ষুদ্র ব্যবসায়ীদের জন্য Windows ডেস্কটপ হিসাব ও স্টক সফটওয়্যার",
+  "main": "main.js",
+  "author": "Bakir Khata",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "firebase": "^11.4.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.bakirkhata.desktop.windows",
+    "productName": "Bakir Khata",
+    "copyright": "Copyright © 2026 Bakir Khata",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "firebase-config.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "বাকীর খাতা"
+    }
+  }
+}

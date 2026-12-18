@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isNonNegNumber(val) {
+      return (val is int || val is float) && val >= 0;
+    }
+
+    function isPosNumber(val) {
+      return (val is int || val is float) && val > 0;
+    }
+
+    function isAnyNumber(val) {
+      return val is int || val is float;
+    }
+
+    function isValidShopProfile(data) {
+      return data.keys().hasOnly([
+          'shopName', 'ownerName', 'phone', 'address',
+          'autoBackupEnabled', 'customerCount', 'transactionCount',
+          'productCount', 'cashSaleCount', 'lastBackupAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'shopName', 'ownerName', 'phone', 'address',
+          'autoBackupEnabled', 'customerCount', 'transactionCount',
+          'productCount', 'cashSaleCount', 'lastBackupAt', 'updatedAt'
+        ])
+        && data.shopName is string && data.shopName.size() <= 120
+        && data.ownerName is string && data.ownerName.size() <= 120
+        && data.phone is string && data.phone.size() <= 40
+        && data.address is string && data.address.size() <= 250
+        && data.autoBackupEnabled is bool
+        && data.customerCount is int && data.customerCount >= 0
+        && data.transactionCount is int && data.transactionCount >= 0
+        && data.productCount is int && data.productCount >= 0
+        && data.cashSaleCount is int && data.cashSaleCount >= 0
+        && isValidTimestamp(data.lastBackupAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasOnly([
+          'localId', 'name', 'phone', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'localId', 'name', 'phone', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.localId is int && data.localId >= 1
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.phone is string && data.phone.size() <= 40
+        && data.createdAtMillis is int && data.createdAtMillis >= 0
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasOnly([
+          'localId', 'name', 'purchasePrice', 'sellingPrice',
+          'stockQuantity', 'unit', 'lowStockThreshold', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'localId', 'name', 'purchasePrice', 'sellingPrice',
+          'stockQuantity', 'unit', 'lowStockThreshold', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.localId is int && data.localId >= 1
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isNonNegNumber(data.purchasePrice)
+        && isNonNegNumber(data.sellingPrice)
+        && isNonNegNumber(data.stockQuantity)
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 30
+        && isNonNegNumber(data.lowStockThreshold)
+        && data.createdAtMillis is int && data.createdAtMillis >= 0
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasOnly([
+          'localId', 'customerLocalId', 'type', 'amount', 'dateMillis',
+          'note', 'productLocalId', 'productName', 'quantity',
+          'unitPrice', 'profit', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'localId', 'customerLocalId', 'type', 'amount', 'dateMillis',
+          'note', 'productLocalId', 'productName', 'quantity',
+          'unitPrice', 'profit', 'createdAtMillis', 'updatedAt'
+        ])
+        && data.localId is int && data.localId >= 1
+        && data.customerLocalId is int && data.customerLocalId >= 1
+        && data.type is string && (data.type == 'CREDIT' || data.type == 'PAYMENT')
+        && isPosNumber(data.amount)
+        && data.dateMillis is int && data.dateMillis >= 0
+        && data.note is string && data.note.size() <= 300
+        && data.productLocalId is int && data.productLocalId >= 0
+        && data.productName is string && data.productName.size() <= 120
+        && isNonNegNumber(data.quantity)
+        && isNonNegNumber(data.unitPrice)
+        && isAnyNumber(data.profit)
+        && data.createdAtMillis is int && data.createdAtMillis >= 0
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCashSale(data) {
+      return data.keys().hasOnly([
+          'localId', 'productLocalId', 'productName', 'quantity', 'unit',
+          'unitPurchasePrice', 'unitSellingPrice', 'totalAmount', 'profit',
+          'customerName', 'customerPhone', 'dateMillis', 'note',
+          'createdAtMillis', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'localId', 'productLocalId', 'productName', 'quantity', 'unit',
+          'unitPurchasePrice', 'unitSellingPrice', 'totalAmount', 'profit',
+          'customerName', 'customerPhone', 'dateMillis', 'note',
+          'createdAtMillis', 'updatedAt'
+        ])
+        && data.localId is int && data.localId >= 1
+        && data.productLocalId is int && data.productLocalId >= 0
+        && data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 120
+        && isPosNumber(data.quantity)
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 30
+        && isNonNegNumber(data.unitPurchasePrice)
+        && isNonNegNumber(data.unitSellingPrice)
+        && isPosNumber(data.totalAmount)
+        && isAnyNumber(data.profit)
+        && data.customerName is string && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() <= 40
+        && data.dateMillis is int && data.dateMillis >= 0
+        && data.note is string && data.note.size() <= 300
+        && data.createdAtMillis is int && data.createdAtMillis >= 0
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      match /meta/shop_profile {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidShopProfile(incoming());
+      }
+
+      match /customers/{customerId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidCustomer(incoming());
+      }
+
+      match /products/{productId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidProduct(incoming());
+      }
+
+      match /transactions/{txnId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTransaction(incoming());
+      }
+
+      match /cash_sales/{saleId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidCashSale(incoming());
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
